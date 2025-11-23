@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rekenheld - Het Ruimteavontuur</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div id="app">
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen active">
+            <h1 class="title">Rekenheld <span class="emoji">🚀</span></h1>
+            <p class="subtitle">Klaar voor je ruimteavontuur?</p>
+
+            <div class="input-group">
+                <label for="player-name">Hoe heet jij?</label>
+                <input type="text" id="player-name" placeholder="Typ je naam..." autocomplete="off">
+            </div>
+
+            <div class="mode-selection">
+                <p>Kies je missie:</p>
+                <div class="buttons">
+                    <button class="btn-mode" data-mode="add">Optellen (+)</button>
+                    <button class="btn-mode" data-mode="subtract">Aftrekken (-)</button>
+                    <button class="btn-mode" data-mode="multiply">Vermenigvuldigen (×)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen hidden">
+            <div class="header">
+                <div class="score-board">
+                    <span class="label">Score:</span>
+                    <span id="score-value">0</span>
+                </div>
+                <div class="player-display">
+                    Held: <span id="display-name">Speler</span>
+                </div>
+            </div>
+
+            <div class="progress-container">
+                <div class="progress-track">
+                    <div class="rocket" id="rocket">🚀</div>
+                    <div class="planet" id="planet">🪐</div>
+                </div>
+                <div class="level-display">Niveau <span id="level-value">1</span></div>
+            </div>
+
+            <div class="game-area">
+                <div class="problem-container">
+                    <div class="number" id="num1">?</div>
+                    <div class="operator" id="operator">+</div>
+                    <div class="number" id="num2">?</div>
+                    <div class="equals">=</div>
+                    <div class="answer-box" id="answer-box">?</div>
+                </div>
+
+                <div class="visual-support" id="visual-support">
+                    <!-- Visual items will be injected here -->
+                </div>
+
+                <div class="feedback-message" id="feedback"></div>
+            </div>
+
+            <div class="numpad">
+                <button class="num-btn">1</button>
+                <button class="num-btn">2</button>
+                <button class="num-btn">3</button>
+                <button class="num-btn">4</button>
+                <button class="num-btn">5</button>
+                <button class="num-btn">6</button>
+                <button class="num-btn">7</button>
+                <button class="num-btn">8</button>
+                <button class="num-btn">9</button>
+                <button class="num-btn action-btn" id="btn-clear">C</button>
+                <button class="num-btn">0</button>
+                <button class="num-btn action-btn" id="btn-check">Go!</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>
